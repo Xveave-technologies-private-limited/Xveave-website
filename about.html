@@ -57,7 +57,9 @@ a[data-link]:hover{color:#8FA0FF}
   h1{font-size:2.1rem !important;line-height:1.12 !important}
   h2{font-size:1.5rem !important}
 }
-
+@media(max-width:360px){div:has(>picture){flex-wrap:wrap !important}picture+div{flex-basis:100% !important}}
+@media(max-width:1040px){[style*="1fr 1fr 1fr"]{grid-template-columns:1fr !important}}
+@media(max-width:900px){header{background:#0E1220 !important}header>div{flex-direction:column !important;align-items:center !important;gap:10px !important;padding:12px 18px !important}header nav{flex-wrap:wrap !important;justify-content:center !important;gap:10px 16px !important;font-size:0.88rem !important}}
 /* Innovations dropdown */
 .pmenu{position:relative}
 .drop{display:none}
