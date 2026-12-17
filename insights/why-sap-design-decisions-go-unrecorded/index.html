@@ -73,6 +73,12 @@ a[data-link]:hover{color:#8FA0FF}
 }
 @media(prefers-reduced-motion:reduce){.drop,.pmenu>.mt::after{transition:none!important}}
 </style>
+<script>(function(){var r=document.documentElement;function set(d){r.classList.toggle('fd',d);}
+var q=(location.search.match(/[?&]theme=(dark|light)/)||[])[1];
+try{var m=matchMedia('(prefers-color-scheme: dark)');set(q?q==='dark':m.matches);
+if(!q&&m.addEventListener)m.addEventListener('change',function(e){set(e.matches);});}catch(e){}})();</script>
+<link rel="stylesheet" href="/assets/theme-light.css">
+
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","@id":"https://xveave.com/insights/why-sap-design-decisions-go-unrecorded/#article","headline":"Why SAP design decisions go unrecorded, and what it costs later","description":"SAP projects record what was configured, rarely why. What a review of four design documents showed, what the gap costs, and how to close it.","datePublished":"2026-11-21","dateModified":"2026-11-21","author":{"@type":"Person","@id":"https://xveave.com/about.html#vinod-kumar","name":"Vinod Kumar","url":"https://xveave.com/about.html"},"publisher":{"@type":"Organization","@id":"https://xveave.com/#organization","name":"Xveave Technologies"},"mainEntityOfPage":"https://xveave.com/insights/why-sap-design-decisions-go-unrecorded/","url":"https://xveave.com/insights/why-sap-design-decisions-go-unrecorded/","image":"https://xveave.com/assets/og-cover.png","inLanguage":"en"}
 </script>

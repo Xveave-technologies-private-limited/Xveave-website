@@ -1,0 +1,40 @@
+/* Xveave light theme for inner pages.
+   Used when the visitor's device is set to light (the html element has no .fd class).
+   Dark header + dark title band, then the soft grey page. Dark setting: page unchanged. */
+html:not(.fd) body{background:#F4F5F9;color:#0B1230}
+html:not(.fd) header{background:rgba(11,15,28,.92)!important}
+html:not(.fd) footer{background:#0B0F1C;color:#F2F4FB}
+/* the title band is 100vw wide, which includes the scrollbar on Windows: clip it so the page never scrolls sideways */
+html:not(.fd) main{overflow-x:clip}
+
+/* article pages: title block stays dark, full width, with a clean edge into the grey page (no fade: it hazes the opening lines) */
+html:not(.fd) article{position:relative;z-index:0}
+html:not(.fd) article>div:first-child{position:relative;color:#F2F4FB}
+html:not(.fd) article>div:first-child::before{content:"";position:absolute;z-index:-1;left:50%;width:100vw;margin-left:-50vw;top:-120px;bottom:-48px;background:#0B0F1C}
+html:not(.fd) article>.prose{padding-top:96px!important}
+
+/* reading text */
+html:not(.fd) .prose h2,html:not(.fd) .prose h3{color:#0B1230}
+html:not(.fd) .prose p,html:not(.fd) .prose li{color:#3B4363}
+html:not(.fd) .prose strong{color:#0B1230}
+html:not(.fd) .prose a{color:#3341B8}
+html:not(.fd) .prose hr{border-top-color:#DDE0EA}
+html:not(.fd) .prose em{color:#5E6684}
+html:not(.fd) .prose code{background:#E8EAF2;color:#0B1230}
+html:not(.fd) .prose blockquote{border-left-color:#C9CDDD;color:#3B4363}
+html:not(.fd) .prose table{color:#3B4363}
+html:not(.fd) .prose th,html:not(.fd) .prose td{border-color:#DDE0EA!important}
+html:not(.fd) a[data-link]:hover{color:#3341B8}
+html:not(.fd) header a[data-link]:hover,html:not(.fd) footer a[data-link]:hover,html:not(.fd) article>div:first-child a[data-link]:hover{color:#8FA0FF}
+@media(max-width:640px){html:not(.fd) article>.prose{padding-top:80px!important}}
+
+/* Insights list page */
+html:not(.fd) .ins-list>h1{position:relative;z-index:0;margin-bottom:88px!important;color:#F2F4FB}
+html:not(.fd) .ins-list>h1::before{content:"";position:absolute;z-index:-1;left:50%;width:100vw;margin-left:-50vw;top:-200px;bottom:-44px;background:#0B0F1C}
+html:not(.fd) .ins-list>p:first-child{position:relative;z-index:1}
+html:not(.fd) .ins-list li{border-top-color:#DDE0EA!important}
+html:not(.fd) .ins-list li>p:first-child{color:#5E6684!important}
+html:not(.fd) .ins-list li h2,html:not(.fd) .ins-list li h2 a{color:#0B1230}
+html:not(.fd) .ins-list li h2 a:hover{color:#3341B8}
+html:not(.fd) .ins-list li>p:last-child{color:#3B4363!important}
+@media(max-width:640px){html:not(.fd) .ins-list>h1{margin-bottom:72px!important}}
