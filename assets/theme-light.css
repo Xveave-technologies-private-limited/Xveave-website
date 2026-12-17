@@ -65,3 +65,7 @@ html:not(.fd) :is([style*="rgb(45, 58, 140)"],[style*="#2D3A8C"]) :is([style*="c
 html:not(.fd) :is(.sc-host,x-dc)>footer{background:#0B0F1C}
 /* the AssortVeave image pop-up is dark in both settings, so its close button stays white */
 html:not(.fd) #dv-lb-close{color:#FFFFFF!important;background:rgba(255,255,255,.12)!important}
+
+/* 404: the whole message sits in the dark title band */
+html:not(.fd) main>div[style*="overflow:hidden"]:first-child{background:#0B0F1C;color:#F2F4FB}
+html:not(.fd) body:has(>main>div[style*="overflow:hidden"]:only-child){background:#0B0F1C}
