@@ -948,6 +948,11 @@ html.fd .hero{background:#0B0F1C}
 html.fd section{border-top-color:rgba(255,255,255,.07)}
 html.fd .prod{border-top-color:rgba(255,255,255,.09)}
 html.fd #reads a{background:#121829}
+
+/* light look: soft cool-grey page, and ease from the dark hero into it */
+html:not(.fd) body{background:#F4F5F9}
+html:not(.fd) .hero + section{border-top:0;padding-top:152px;background:linear-gradient(180deg,#0B0F1C 0,#1E2440 30px,#8A90AA 70px,#E2E4EE 110px,#F4F5F9 160px)}
+@media(max-width:900px){html:not(.fd) .hero + section{padding-top:112px;background:linear-gradient(180deg,#0B0F1C 0,#1E2440 24px,#8A90AA 56px,#E2E4EE 90px,#F4F5F9 130px)}}
 </style>
 </head>
 <body>
