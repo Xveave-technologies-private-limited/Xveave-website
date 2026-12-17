@@ -86,13 +86,21 @@ input:focus,textarea:focus{outline:none;border-color:#8FA0FF !important}
 </div>
 
 <div style="max-width:1180px;margin:0 auto;padding:64px 40px 84px;display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:start">
-<form action="https://formspree.io/f/xojglwlb" method="POST" style="display:flex;flex-direction:column;gap:22px">
+<div id="cform">
+<form id="contactForm" action="https://formspree.io/f/xojglwlb" method="POST" style="display:flex;flex-direction:column;gap:22px">
 <div style="display:flex;flex-direction:column;gap:8px"><label for="name" style="font-family:'IBM Plex Mono';font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.6)">Name</label><input id="name" type="text" name="name" required autocomplete="name" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.18);border-radius:8px;padding:13px 15px;color:#fff;font-size:1rem"></div>
 <div style="display:flex;flex-direction:column;gap:8px"><label for="company" style="font-family:'IBM Plex Mono';font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.6)">Company</label><input id="company" type="text" name="company" autocomplete="organization" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.18);border-radius:8px;padding:13px 15px;color:#fff;font-size:1rem"></div>
 <div style="display:flex;flex-direction:column;gap:8px"><label for="email" style="font-family:'IBM Plex Mono';font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.6)">Email</label><input id="email" type="email" name="email" required autocomplete="email" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.18);border-radius:8px;padding:13px 15px;color:#fff;font-size:1rem"></div>
 <div style="display:flex;flex-direction:column;gap:8px"><label for="message" style="font-family:'IBM Plex Mono';font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.6)">What are you trying to do?</label><textarea id="message" name="message" required rows="5" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.18);border-radius:8px;padding:13px 15px;color:#fff;font-size:1rem;resize:vertical"></textarea></div>
 <button type="submit" style="align-self:flex-start;font-family:'Space Grotesk';font-weight:600;font-size:1rem;padding:14px 30px;border-radius:8px;background:#8FA0FF;color:#0E1220;border:none;cursor:pointer">Send</button>
+<p id="cformErr" role="alert" style="display:none;margin:0;color:#F3A0A0;font-size:.95rem">That didn't go through. Please try again, or email us at <a href="mailto:info@xveave.com" style="color:#8FA0FF">info@xveave.com</a>.</p>
 </form>
+<div id="cformOk" role="status" aria-live="polite" style="display:none;background:rgba(255,255,255,0.04);border:1px solid rgba(143,160,255,0.35);border-radius:12px;padding:36px 32px">
+<p style="font-family:'IBM Plex Mono';font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:#8FA0FF;margin:0 0 12px">Message sent</p>
+<h2 style="font-family:'Space Grotesk';font-weight:700;font-size:1.8rem;line-height:1.2;margin:0 0 12px;color:#fff">Thank you. We've got your message.</h2>
+<p style="margin:0;font-size:1.05rem;line-height:1.6;color:rgba(255,255,255,0.72)">One of us will reply to you personally. If it's urgent, email <a href="mailto:info@xveave.com" style="color:#8FA0FF">info@xveave.com</a>.</p>
+</div>
+</div>
 <aside style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:32px 30px">
 <h3 style="font-family:'IBM Plex Mono';font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.55);margin:0 0 8px">Email</h3><p style="margin:0 0 24px"><a data-link href="mailto:info@xveave.com" style="color:#8FA0FF;font-size:1.05rem">info@xveave.com</a></p>
 <h3 style="font-family:'IBM Plex Mono';font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.55);margin:0 0 8px">Location</h3><p style="margin:0 0 24px;color:rgba(255,255,255,0.8);font-size:1.05rem">Bengaluru, India</p>
@@ -141,6 +149,17 @@ document.addEventListener("submit", function (e) {
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c1359eba23a84d539fcb12f5fc635447"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+/* Contact form: send in the background and show our own thank-you, instead of Formspree's page.
+   Delegated on document because the site runtime re-renders the page after load. */
+(function(){if(!window.fetch)return;
+document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='contactForm')return;e.preventDefault();
+var ok=document.getElementById('cformOk'),er=document.getElementById('cformErr'),btn=f.querySelector('button[type=submit]');
+if(er)er.style.display='none';if(btn){btn.disabled=true;btn.textContent='Sending\u2026';}
+fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
+.then(function(r){if(!r.ok)throw 0;f.style.display='none';if(ok){ok.style.display='block';ok.scrollIntoView({behavior:'smooth',block:'center'});}})
+.catch(function(){if(er)er.style.display='block';if(btn){btn.disabled=false;btn.textContent='Send';}});});})();
+</script>
 </body>
 </html>
 <script>
