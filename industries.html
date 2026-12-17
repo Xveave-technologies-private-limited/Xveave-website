@@ -62,6 +62,12 @@ a[data-link]:hover{color:#8FA0FF}
 }
 @media(prefers-reduced-motion:reduce){.drop,.pmenu>.mt::after{transition:none!important}}
 </style>
+<script>(function(){var r=document.documentElement;function set(d){r.classList.toggle('fd',d);}
+var q=(location.search.match(/[?&]theme=(dark|light)/)||[])[1];
+try{var m=matchMedia('(prefers-color-scheme: dark)');set(q?q==='dark':m.matches);
+if(!q&&m.addEventListener)m.addEventListener('change',function(e){set(e.matches);});}catch(e){}})();</script>
+<link rel="stylesheet" href="/assets/theme-light.css">
+
 </helmet>
 
 <header style="position:sticky;top:0;z-index:50;background:rgba(14,18,32,0.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,0.1)">
