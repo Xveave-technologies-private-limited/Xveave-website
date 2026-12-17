@@ -38,3 +38,26 @@ html:not(.fd) .ins-list li h2,html:not(.fd) .ins-list li h2 a{color:#0B1230}
 html:not(.fd) .ins-list li h2 a:hover{color:#3341B8}
 html:not(.fd) .ins-list li>p:last-child{color:#3B4363!important}
 @media(max-width:640px){html:not(.fd) .ins-list>h1{margin-bottom:72px!important}}
+
+/* Pages built with the site runtime (About, Contact). The runtime renders the page into #dc-root > .sc-host and
+   rewrites inline styles in long form (e.g. "color: rgba(255, 255, 255, 0.72)"), so colours are remapped by matching that form.
+   The first block after the header is the dark title band; everything after it, up to the footer, goes light. */
+html:not(.fd) .sc-host>div:first-of-type{background:#0B0F1C;color:#F2F4FB;border-bottom-color:transparent!important}
+html:not(.fd) .sc-host>div:not(:first-of-type){color:#0B1230}
+html:not(.fd) .sc-host>div:not(:first-of-type) [style*="color: rgb(255, 255, 255)"]:not([style*="background: rgb(255, 255, 255)"]):not([style*="linear-gradient(160deg, rgb(45, 58, 140)"] *){color:#0B1230!important}
+html:not(.fd) .sc-host>div:not(:first-of-type) :is([style*="color: rgba(255, 255, 255, 0.9)"],[style*="color: rgba(255, 255, 255, 0.82)"],[style*="color: rgba(255, 255, 255, 0.8)"],[style*="color: rgba(255, 255, 255, 0.78)"],[style*="color: rgba(255, 255, 255, 0.72)"],[style*="color: rgba(255, 255, 255, 0.68)"]){color:#3B4363!important}
+html:not(.fd) .sc-host>div:not(:first-of-type) :is([style*="color: rgba(255, 255, 255, 0.6)"],[style*="color: rgba(255, 255, 255, 0.55)"],[style*="color: rgba(255, 255, 255, 0.5)"]){color:#5E6684!important}
+html:not(.fd) .sc-host>div:not(:first-of-type) [style*="color: rgba(255, 255, 255, 0.45)"]{color:#6A7190!important}
+html:not(.fd) .sc-host>div:not(:first-of-type) :is([style*="rgba(255, 255, 255, 0.1)"],[style*="rgba(255, 255, 255, 0.12)"],[style*="rgba(255, 255, 255, 0.18)"]){border-color:#DDE0EA!important}
+html:not(.fd) .sc-host>div:not(:first-of-type) :is([style*="background: rgba(255, 255, 255, 0.04)"],[style*="background: rgba(255, 255, 255, 0.05)"]){background:#FFFFFF!important;border-color:#E4E6EE!important}
+/* [style] lifts these above the card rule, which also matches the fields */
+html:not(.fd) .sc-host>div:not(:first-of-type) :is(input,textarea)[style]{color:#0B1230!important;border-color:#CDD1DE!important}
+html:not(.fd) .sc-host>div:not(:first-of-type) :is(input,textarea)[style]:focus{border-color:#3341B8!important;box-shadow:0 0 0 3px rgba(51,65,184,.15)}
+html:not(.fd) .sc-host>div:not(:first-of-type) [style*="color: rgb(143, 160, 255)"]:not([style*="linear-gradient(160deg, rgb(45, 58, 140)"] *){color:#3341B8!important}
+html:not(.fd) .sc-host>div:not(:first-of-type) [style*="color: rgb(231, 161, 92)"]{color:#A8561F!important}
+html:not(.fd) .sc-host>div:not(:first-of-type) [style*="color: rgb(243, 160, 160)"]{color:#C8423B!important}
+html:not(.fd) .sc-host>div:not(:first-of-type) [style*="rgba(143, 160, 255, 0.2)"]{border-color:#E4E6EE!important}
+/* the indigo "Work with us" box on About keeps its own light-on-indigo colours */
+html:not(.fd) [style*="linear-gradient(160deg, rgb(45, 58, 140)"]{color:#F2F4FB}
+html:not(.fd) [style*="linear-gradient(160deg, rgb(45, 58, 140)"] [style*="color: rgb(143, 160, 255)"]{color:#C9D1FF!important}
+html:not(.fd) .sc-host>footer{background:#0B0F1C}

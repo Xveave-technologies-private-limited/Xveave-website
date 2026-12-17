@@ -64,6 +64,12 @@ input:focus,textarea:focus{outline:none;border-color:#8FA0FF !important}
 }
 @media(prefers-reduced-motion:reduce){.drop,.pmenu>.mt::after{transition:none!important}}
 </style>
+<script>(function(){var r=document.documentElement;function set(d){r.classList.toggle('fd',d);}
+var q=(location.search.match(/[?&]theme=(dark|light)/)||[])[1];
+try{var m=matchMedia('(prefers-color-scheme: dark)');set(q?q==='dark':m.matches);
+if(!q&&m.addEventListener)m.addEventListener('change',function(e){set(e.matches);});}catch(e){}})();</script>
+<link rel="stylesheet" href="/assets/theme-light.css">
+
 </helmet>
 
 <header style="position:sticky;top:0;z-index:50;background:rgba(14,18,32,0.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,0.1)">
@@ -117,37 +123,6 @@ input:focus,textarea:focus{outline:none;border-color:#8FA0FF !important}
 <div style="margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'IBM Plex Mono';font-size:0.78rem;color:rgba(255,255,255,0.5)"><span>© 2026 Xveave Technologies Private Limited · Bengaluru, India</span><span>Built on the platforms enterprises trust.</span></div>
 </div></footer>
 </x-dc>
-<script>
-document.addEventListener("submit", function (e) {
-  var f = e.target;
-  if (f && f.matches && f.matches("form[action*="formspree"]")) {
-    if (!f.checkValidity()) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      f.reportValidity();
-    }
-  }
-}, true);
-</script>
-<script>
-(function () {
-  function apply() {
-    var f = document.querySelector("form[action*="formspree"]");
-    if (!f) return false;
-    var e = f.querySelector("#email");   if (e) e.required = true;
-    var n = f.querySelector("#name");    if (n) n.required = true;
-    var m = f.querySelector("#message"); if (m) m.required = true;
-    // safety net: block submit if still invalid
-    if (!f.__g) { f.__g = 1; f.addEventListener("submit", function (ev) {
-      if (!f.checkValidity()) { ev.preventDefault(); ev.stopImmediatePropagation(); f.reportValidity(); }
-    }, true); }
-    return true;
-  }
-  var t = setInterval(function(){ if (apply()) {} }, 400);
-  setTimeout(function(){ clearInterval(t); }, 6000);
-  document.addEventListener("DOMContentLoaded", apply);
-})();
-</script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c1359eba23a84d539fcb12f5fc635447"}'></script><!-- End Cloudflare Web Analytics -->
 <script>
 /* Contact form: send in the background and show our own thank-you, instead of Formspree's page.
