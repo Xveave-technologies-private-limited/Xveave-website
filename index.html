@@ -75,6 +75,7 @@ nav>a:hover,nav>div>.mt:hover,nav>div:focus-within>.mt{color:var(--ink)}
 .menu>.mt::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
 .menu:hover>.mt::after,.menu:focus-within>.mt::after{transform:translateY(0) rotate(225deg)}
 .drop{position:absolute;top:calc(100% + 18px);left:-20px;width:300px;padding:10px;background:var(--raise);border:1px solid var(--line);border-radius:14px;display:grid;gap:2px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s var(--ease);box-shadow:0 30px 60px -20px rgba(15,21,48,0.196)}
+@media(min-width:901px){.drop::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:20px}}
 .menu:hover .drop,.menu:focus-within .drop{opacity:1;visibility:visible;transform:none}
 .drop a{padding:14px;border-radius:10px;transition:background .2s}
 .drop a:hover{background:rgba(15,21,48,0.05)}
