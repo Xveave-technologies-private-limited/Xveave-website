@@ -74,12 +74,12 @@ nav>a:hover,nav>div>.mt:hover,nav>div:focus-within>.mt{color:var(--ink)}
 .menu{position:relative}
 .menu>.mt::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
 .menu:hover>.mt::after,.menu:focus-within>.mt::after{transform:translateY(0) rotate(225deg)}
-.drop{position:absolute;top:calc(100% + 18px);left:-20px;width:440px;padding:10px;background:var(--raise);border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:1fr 1fr;gap:6px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s var(--ease);box-shadow:0 30px 60px -20px rgba(15,21,48,0.196)}
+.drop{position:absolute;top:calc(100% + 18px);left:-20px;width:300px;padding:10px;background:var(--raise);border:1px solid var(--line);border-radius:14px;display:grid;gap:2px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s var(--ease);box-shadow:0 30px 60px -20px rgba(15,21,48,0.196)}
 .menu:hover .drop,.menu:focus-within .drop{opacity:1;visibility:visible;transform:none}
 .drop a{padding:14px;border-radius:10px;transition:background .2s}
 .drop a:hover{background:rgba(15,21,48,0.05)}
 .drop b{display:block;color:var(--ink);font:600 1rem "Space Grotesk"}
-.drop small{display:block;color:var(--dim);font-size:.82rem;line-height:1.45;margin-top:4px}
+.drop small{display:block;color:var(--dim);font-size:.82rem;line-height:1.45;margin-top:4px;text-wrap:balance}
 .talk{font:600 .95rem "Space Grotesk";padding:9px 16px;border:1px solid rgba(15,21,48,0.28);border-radius:9px;transition:border-color .2s,background .2s}
 .talk:hover{border-color:rgba(15,21,48,0.6);background:rgba(15,21,48,0.04)}
 
@@ -506,10 +506,10 @@ html.dk nav{color:var(--muted)}
 html.dk nav>a,html.dk nav>div>.mt{color:inherit;background:none}
 html.dk nav>a:hover,html.dk nav>div>.mt:hover,html.dk nav>div:focus-within>.mt{color:var(--ink)}
 html.dk .menu>.mt::after{border-color:currentColor}
-html.dk .drop{background:var(--raise);border-color:var(--line);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+html.dk .drop{background:#121829;border-color:rgba(255,255,255,.09);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
 html.dk .drop a:hover{background:rgba(255,255,255,.05)}
-html.dk .drop b{color:var(--ink)}
-html.dk .drop small{color:var(--dim)}
+html.dk .drop b{color:#F2F4FB}
+html.dk .drop small{color:rgba(242,244,251,.6)}
 html.dk .talk{border-color:rgba(255,255,255,.28)}
 html.dk .talk:hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.04)}
 .hero.dk::before{background:radial-gradient(closest-side,rgba(208,131,69,.20),rgba(208,131,69,.06) 55%,transparent);filter:blur(10px)}
@@ -761,7 +761,7 @@ html,body{overflow-x:clip}
   header.open nav>a,header.open nav .menu>.mt,header.open nav .drop a{display:block;padding:12px 0;font-size:1.02rem;color:#F2F4FB!important;border-bottom:1px solid rgba(255,255,255,.08)}
   header.open nav .menu>.mt::after{display:none}
   header.open nav .drop a{padding-left:16px}
-  header.open nav .drop{position:static!important;display:block!important;opacity:1!important;visibility:visible!important;transform:none!important;box-shadow:none!important;background:none!important;border:0!important;padding:0!important;min-width:0!important}
+  header.open nav .drop{position:static!important;width:auto!important;display:block!important;opacity:1!important;visibility:visible!important;transform:none!important;box-shadow:none!important;background:none!important;border:0!important;padding:0!important;min-width:0!important}
   header.open nav .drop b{color:#F2F4FB}
   header.open nav .drop small{display:block;color:rgba(242,244,251,.55);font-size:.82rem;margin-top:2px}
   .caps{grid-template-columns:1fr!important;margin-left:0!important}
@@ -786,10 +786,6 @@ html.fd nav{color:var(--muted)}
 html.fd nav>a,html.fd nav>div>.mt{color:inherit;background:none}
 html.fd nav>a:hover,html.fd nav>div>.mt:hover,html.fd nav>div:focus-within>.mt{color:var(--ink)}
 html.fd .menu>.mt::after{border-color:currentColor}
-html.fd .drop{background:var(--raise);border-color:var(--line);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
-html.fd .drop a:hover{background:rgba(255,255,255,.05)}
-html.fd .drop b{color:var(--ink)}
-html.fd .drop small{color:var(--dim)}
 html.fd .talk{border-color:rgba(255,255,255,.28)}
 html.fd .talk:hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.04)}
 html.fd h1 em{background:linear-gradient(100deg,var(--copper-lt) 0%,var(--copper) 35%,#F7C9A2 50%,var(--copper) 65%,var(--copper-lt) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
