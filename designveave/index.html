@@ -620,7 +620,9 @@ html.dk .talk:hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,25
 /* header colours follow the scroll (set from the script) */
 header{background:var(--hbg,rgba(11,15,28,.88))!important;color:var(--hfg,#F2F4FB)!important;border-bottom-color:var(--hln,rgba(255,255,255,.08))!important}
 header nav{color:var(--hnav,rgba(242,244,251,.75))!important}
+@media(min-width:901px) and (max-width:1180px){header .wrap{gap:24px}header nav{gap:18px;font-size:.88rem}header nav>*,header .talk{white-space:nowrap}header .talk{padding:8px 12px;font-size:.85rem}}
 header nav .cur{color:var(--hfg,#F2F4FB)!important}
+header nav>a:hover{color:var(--hfg,#F2F4FB)!important}
 header .talk{color:var(--hfg,#F2F4FB)!important;border-color:var(--htk,rgba(255,255,255,.3))!important}
 /* smaller diagram and screens */
 @media(min-width:901px){
@@ -905,7 +907,7 @@ html.fd .fit .k,.hero.dk~* .fit .k{color:var(--amber)}
 <header>
 <div class="wrap">
 <a class="logo" href="/" aria-label="Xveave home"><svg viewBox="0 0 24 24" fill="none"><path d="M3 21 L12 12 L21 21" stroke="#4F5FD8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 3 L12 12 L21 3" stroke="#B8662C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>veave</span></a>
-<nav><a class="cur" href="/#products">Products</a><a href="/what-we-build.html">Services</a><a href="/industries.html">Industries</a><a href="/insights/">Insights</a><a href="/about.html">About</a></nav>
+<nav><a href="/">Home</a><a href="/what-we-build.html">What We Build</a><a class="cur" href="/innovations.html">Innovations</a><a href="/technology.html">Technology</a><a href="/industries.html">Industries</a><a href="/insights/">Insights</a><a href="/about.html">About</a></nav>
 <a class="talk" href="/contact.html">Book a walkthrough</a><button class="menu" type="button" aria-label="Menu" aria-expanded="false"><i></i></button>
 </div>
 </header>

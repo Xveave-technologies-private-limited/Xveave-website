@@ -69,11 +69,11 @@ header .wrap{display:flex;align-items:center;height:68px;gap:40px}
 .logo{display:flex;align-items:center;gap:2px;font:700 1.3rem "Syne",sans-serif;letter-spacing:-.01em}
 .logo svg{width:.82em;height:.82em;margin-right:2px}
 nav{display:flex;gap:30px;font-size:.95rem;color:var(--muted);flex:1}
-nav>a,nav>div>button{color:inherit;font:inherit;background:none;border:0;padding:0;cursor:pointer;transition:color .2s}
-nav>a:hover,nav>div>button:hover,nav>div:focus-within>button{color:var(--ink)}
+nav>a,nav>div>.mt{color:inherit;font:inherit;background:none;border:0;padding:0;cursor:pointer;transition:color .2s}
+nav>a:hover,nav>div>.mt:hover,nav>div:focus-within>.mt{color:var(--ink)}
 .menu{position:relative}
-.menu>button::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
-.menu:hover>button::after,.menu:focus-within>button::after{transform:translateY(0) rotate(225deg)}
+.menu>.mt::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+.menu:hover>.mt::after,.menu:focus-within>.mt::after{transform:translateY(0) rotate(225deg)}
 .drop{position:absolute;top:calc(100% + 18px);left:-20px;width:440px;padding:10px;background:var(--raise);border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:1fr 1fr;gap:6px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s var(--ease);box-shadow:0 30px 60px -20px rgba(15,21,48,0.196)}
 .menu:hover .drop,.menu:focus-within .drop{opacity:1;visibility:visible;transform:none}
 .drop a{padding:14px;border-radius:10px;transition:background .2s}
@@ -501,9 +501,9 @@ svg.threads .spark{fill:#C8743A}
 .hero.dk .btn:hover{background:#A3B1FF}
 html.dk header{background:rgba(11,15,28,.82);border--bottom-color:var(--line)}
 html.dk nav{color:var(--muted)}
-html.dk nav>a,html.dk nav>div>button{color:inherit;background:none}
-html.dk nav>a:hover,html.dk nav>div>button:hover,html.dk nav>div:focus-within>button{color:var(--ink)}
-html.dk .menu>button::after{border-color:currentColor}
+html.dk nav>a,html.dk nav>div>.mt{color:inherit;background:none}
+html.dk nav>a:hover,html.dk nav>div>.mt:hover,html.dk nav>div:focus-within>.mt{color:var(--ink)}
+html.dk .menu>.mt::after{border-color:currentColor}
 html.dk .drop{background:var(--raise);border-color:var(--line);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
 html.dk .drop a:hover{background:rgba(255,255,255,.05)}
 html.dk .drop b{color:var(--ink)}
@@ -670,7 +670,9 @@ html.dk .talk:hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,25
 /* header colours follow the scroll (set from the script) */
 header{background:var(--hbg,rgba(11,15,28,.88))!important;color:var(--hfg,#F2F4FB)!important;border-bottom-color:var(--hln,rgba(255,255,255,.08))!important}
 header nav{color:var(--hnav,rgba(242,244,251,.75))!important}
+@media(min-width:901px) and (max-width:1180px){header .wrap{gap:24px}header nav{gap:18px;font-size:.88rem}header nav>*,header .talk{white-space:nowrap}header .talk{padding:8px 12px;font-size:.85rem}}
 header nav .cur{color:var(--hfg,#F2F4FB)!important}
+header nav>a:hover,header nav>div>.mt:hover,header nav>div:focus-within>.mt{color:var(--hfg,#F2F4FB)!important}
 header .talk{color:var(--hfg,#F2F4FB)!important;border-color:var(--htk,rgba(255,255,255,.3))!important}
 /* smaller diagram and screens */
 @media(min-width:901px){
@@ -754,9 +756,11 @@ html,body{overflow-x:clip}
   .mtog i,.mtog i::before,.mtog i::after{display:block;width:18px;height:1.6px;background:currentColor;border-radius:2px;position:relative;content:""}
   .mtog i::before{position:absolute;top:-6px}.mtog i::after{position:absolute;top:6px}
   header.open nav{display:flex!important;flex-direction:column;position:absolute;left:0;right:0;top:100%;padding:8px 22px 16px;gap:0;background:#0B0F1C;border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
-  header.open nav>a,header.open nav .drop a{display:block;padding:12px 0;font-size:1.02rem;color:#F2F4FB!important;border-bottom:1px solid rgba(255,255,255,.08)}
-  header.open nav .menu>button{display:none}
+  header.open nav>a,header.open nav .menu>.mt,header.open nav .drop a{display:block;padding:12px 0;font-size:1.02rem;color:#F2F4FB!important;border-bottom:1px solid rgba(255,255,255,.08)}
+  header.open nav .menu>.mt::after{display:none}
+  header.open nav .drop a{padding-left:16px}
   header.open nav .drop{position:static!important;display:block!important;opacity:1!important;visibility:visible!important;transform:none!important;box-shadow:none!important;background:none!important;border:0!important;padding:0!important;min-width:0!important}
+  header.open nav .drop b{color:#F2F4FB}
   header.open nav .drop small{display:block;color:rgba(242,244,251,.55);font-size:.82rem;margin-top:2px}
   .caps{grid-template-columns:1fr!important;margin-left:0!important}
   .land{padding:18px 14px 20px}
@@ -777,9 +781,9 @@ html.fd .btn{background:var(--peri);color:#0B0F1C}
 html.fd .btn:hover{background:#A3B1FF}
 html.fd header{background:rgba(11,15,28,.82);border--bottom-color:var(--line)}
 html.fd nav{color:var(--muted)}
-html.fd nav>a,html.fd nav>div>button{color:inherit;background:none}
-html.fd nav>a:hover,html.fd nav>div>button:hover,html.fd nav>div:focus-within>button{color:var(--ink)}
-html.fd .menu>button::after{border-color:currentColor}
+html.fd nav>a,html.fd nav>div>.mt{color:inherit;background:none}
+html.fd nav>a:hover,html.fd nav>div>.mt:hover,html.fd nav>div:focus-within>.mt{color:var(--ink)}
+html.fd .menu>.mt::after{border-color:currentColor}
 html.fd .drop{background:var(--raise);border-color:var(--line);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
 html.fd .drop a:hover{background:rgba(255,255,255,.05)}
 html.fd .drop b{color:var(--ink)}
@@ -954,14 +958,15 @@ html.fd #reads a{background:#121829}
 <div class="wrap">
 <a class="logo" href="/" aria-label="Xveave home"><svg viewBox="0 0 24 24" fill="none"><path d="M3 21 L12 12 L21 21" stroke="#4F5FD8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 3 L12 12 L21 3" stroke="#B8662C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>veave</span></a>
 <nav class="rel">
-<div class="menu"><button>Products</button>
+<a class="cur" href="/">Home</a><a href="/what-we-build.html">What We Build</a>
+<div class="menu"><a class="mt" href="/innovations.html">Innovations</a>
 <div class="drop">
 <a href="/designveave/"><b>DesignVeave</b><small>SAP process design to build, with AI.</small></a>
 <a href="/assortveave/"><b>AssortVeave</b><small>Assortment intelligence for brands. Early access.</small></a>
 </div></div>
-<a href="/what-we-build.html">Services</a><a href="/industries.html">Industries</a><a href="/insights/">Insights</a><a href="/about.html">About</a>
+<a href="/technology.html">Technology</a><a href="/industries.html">Industries</a><a href="/insights/">Insights</a><a href="/about.html">About</a>
 </nav>
-<a class="talk" href="/contact.html">Talk to us</a><button class="mtog" type="button" aria-label="Menu" aria-expanded="false"><i></i></button>
+<a class="talk" href="/contact.html">Get in Touch</a><button class="mtog" type="button" aria-label="Menu" aria-expanded="false"><i></i></button>
 </div>
 </header>
 
