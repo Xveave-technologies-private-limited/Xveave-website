@@ -174,9 +174,11 @@ nav>a:hover,nav>div>.mt:hover,nav>div:focus-within>.mt{color:var(--ink)}
 .close h2{font-size:clamp(2.4rem,5vw,4.2rem);max-width:16ch}
 .close .acts{display:flex;align-items:center;gap:32px;margin-top:44px;flex-wrap:wrap}
 .close .acts a.link{font-size:1.05rem;color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:40px 0;color:var(--dim);font-size:.88rem}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-footer nav{flex:none;gap:22px;font-size:.88rem}
+/* site footer: same content as the other pages, dark in both themes */
+footer{background:#0B0F1C;color:#fff;border-top:1px solid rgba(255,255,255,.1);padding:52px 0 36px;font-size:1rem;line-height:normal}
+footer .fcols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+footer a[data-link]:hover{color:#8FA0FF}
+@media(max-width:900px){footer .fcols{grid-template-columns:1fr}}
 
 /* section headings: one quiet reveal, used only here */
 .rv{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
@@ -947,7 +949,6 @@ html.fd h1 em{background:linear-gradient(100deg,#F0B184 0%,#D08345 35%,#F7C9A2 5
 html.fd body{background:#0B0F1C;color:var(--ink)}
 html.fd .hero{background:#0B0F1C}
 html.fd section{border-top-color:rgba(255,255,255,.07)}
-html.fd footer{border-top-color:rgba(255,255,255,.07)}
 html.fd .prod{border-top-color:rgba(255,255,255,.09)}
 html.fd #reads a{background:#121829}
 </style>
@@ -1072,12 +1073,14 @@ html.fd #reads a{background:#121829}
 </section>
 </main>
 
-<footer>
-<div class="wrap">
-<span>© 2026 Xveave Technologies Private Limited · Bengaluru</span>
-<nav><a class="link" href="/insights/">Insights</a><a class="link" href="/privacy.html">Privacy</a><a class="link" href="https://www.linkedin.com/company/xveave-technologies-private-limited/" rel="noopener">LinkedIn</a><a class="link" href="https://x.com/Xveave" rel="noopener">X</a></nav>
+<footer><div class="wrap">
+<div class="fcols">
+<div><a href="/" style="display:flex;align-items:center;gap:2px;font-family:'Syne';font-weight:700;font-size:1.15rem;margin-bottom:12px;color:#fff"><svg viewBox="0 0 24 24" style="width:0.82em;height:0.82em;margin-right:2px" fill="none"><path d="M3 21 L12 12 L21 21" stroke="#8FA0FF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 3 L12 12 L21 3" stroke="#E7A15C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>veave</span></a><p style="font-size:0.92rem;color:rgba(255,255,255,0.6);max-width:340px;margin:0">Your business is the differentiator. AI is the amplifier. Bespoke solutions, AI-embedded platforms, and industry innovations on SAP and modern AI.</p></div>
+<div><h4 style="font-family:'IBM Plex Mono';font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;margin:0 0 12px;color:rgba(255,255,255,0.9)">Company</h4><div style="display:flex;flex-direction:column;gap:8px;font-size:0.95rem;color:rgba(255,255,255,0.8)"><a data-link href="/what-we-build.html">What We Build</a><a href="/innovations.html" data-link>Innovations</a><a data-link href="/technology.html">Technology</a><a data-link href="/industries.html">Industries</a><a data-link href="/insights/">Insights</a><a data-link href="/about.html">About</a></div></div>
+<div><h4 style="font-family:'IBM Plex Mono';font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;margin:0 0 12px;color:rgba(255,255,255,0.9)">Connect</h4><div style="display:flex;flex-direction:column;gap:8px;font-size:0.95rem;color:rgba(255,255,255,0.8)"><a data-link href="mailto:info@xveave.com">info@xveave.com</a><a href="tel:+919986506281" data-link>+91 99865 06281</a><a data-link href="/contact.html">Contact form</a><a href="https://www.linkedin.com/company/xveave-technologies-private-limited/" target="_blank" rel="noopener" data-link>LinkedIn</a><a href="https://x.com/Xveave" target="_blank" rel="noopener">@Xveave</a></div></div>
 </div>
-</footer>
+<div style="margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'IBM Plex Mono';font-size:0.78rem;color:rgba(255,255,255,0.5)"><span>© 2026 Xveave Technologies Private Limited · Bengaluru, India</span><span>Built on the platforms enterprises trust.</span></div>
+</div></footer>
 
 
 
