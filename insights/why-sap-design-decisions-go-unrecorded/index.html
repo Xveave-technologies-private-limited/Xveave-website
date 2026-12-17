@@ -56,6 +56,22 @@ a[data-link]:hover{color:#8FA0FF}
 .prose p{margin:0 0 16px}
 .prose h2+p,.prose li p{margin-top:0}
 .prose-col{max-width:31em}
+
+/* Innovations dropdown */
+.pmenu{position:relative}
+.drop{display:none}
+@media(min-width:901px){
+  .pmenu>.mt::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+  .pmenu:hover>.mt::after,.pmenu:focus-within>.mt::after{transform:translateY(0) rotate(225deg)}
+  .drop{position:absolute;top:calc(100% + 18px);left:-20px;width:300px;padding:10px;background:#121829;border:1px solid rgba(255,255,255,.09);border-radius:14px;display:grid;gap:2px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s cubic-bezier(.2,.7,.2,1);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+  .drop::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:20px}
+  .pmenu:hover .drop,.pmenu:focus-within .drop{opacity:1;visibility:visible;transform:none}
+  .drop a{padding:14px;border-radius:10px;transition:background .2s}
+  .drop a:hover{background:rgba(255,255,255,.05)}
+  .drop b{display:block;color:#F2F4FB;font:600 1rem "Space Grotesk"}
+  .drop small{display:block;color:rgba(242,244,251,.6);font-size:.82rem;font-weight:400;line-height:1.45;margin-top:4px;text-wrap:balance}
+}
+@media(prefers-reduced-motion:reduce){.drop,.pmenu>.mt::after{transition:none!important}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","@id":"https://xveave.com/insights/why-sap-design-decisions-go-unrecorded/#article","headline":"Why SAP design decisions go unrecorded, and what it costs later","description":"SAP projects record what was configured, rarely why. What a review of four design documents showed, what the gap costs, and how to close it.","datePublished":"2026-11-21","dateModified":"2026-11-21","author":{"@type":"Person","@id":"https://xveave.com/about.html#vinod-kumar","name":"Vinod Kumar","url":"https://xveave.com/about.html"},"publisher":{"@type":"Organization","@id":"https://xveave.com/#organization","name":"Xveave Technologies"},"mainEntityOfPage":"https://xveave.com/insights/why-sap-design-decisions-go-unrecorded/","url":"https://xveave.com/insights/why-sap-design-decisions-go-unrecorded/","image":"https://xveave.com/assets/og-cover.png","inLanguage":"en"}
@@ -69,7 +85,7 @@ a[data-link]:hover{color:#8FA0FF}
 <div style="max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:16px 40px">
 <a href="/" aria-label="Xveave" style="display:flex;align-items:center;gap:2px;font-family:'Syne',sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-0.01em;color:#fff"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:0.82em;height:0.82em;margin-right:2px" fill="none"><path d="M3 21 L12 12 L21 21" stroke="#8FA0FF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 3 L12 12 L21 3" stroke="#E7A15C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>veave</span></a>
 <nav style="display:flex;align-items:center;gap:26px;font-family:'IBM Plex Sans';font-size:0.95rem;font-weight:500;color:rgba(255,255,255,0.82)">
-<a data-link href="/">Home</a><a data-link href="/what-we-build.html">What We Build</a><a data-link href="/innovations.html">Innovations ▾</a><a data-link href="/technology.html">Technology</a><a data-link href="/industries.html">Industries</a><a data-link style="color:#fff;border-bottom:2px solid #E7A15C;padding-bottom:2px" href="/insights/">Insights</a><a data-link href="/about.html">About</a>
+<a data-link href="/">Home</a><a data-link href="/what-we-build.html">What We Build</a><div class="pmenu"><a data-link class="mt" href="/innovations.html">Innovations</a><div class="drop"><a href="/designveave/"><b>DesignVeave</b><small>SAP process design to build, with AI.</small></a><a href="/assortveave/"><b>AssortVeave</b><small>Assortment intelligence for brands. Early access.</small></a></div></div><a data-link href="/technology.html">Technology</a><a data-link href="/industries.html">Industries</a><a data-link style="color:#fff;border-bottom:2px solid #E7A15C;padding-bottom:2px" href="/insights/">Insights</a><a data-link href="/about.html">About</a>
 <a href="/contact.html" style="font-family:'IBM Plex Mono';font-size:0.85rem;border:1.5px solid rgba(255,255,255,0.4);border-radius:6px;padding:7px 14px;color:#fff">Get in Touch</a>
 </nav>
 </div>
